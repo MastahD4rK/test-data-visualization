@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { registrarVenta } from "@/app/actions/registrarVenta";
 import { useCart } from "@/context/CartContext";
+import { trackEvent } from "@/lib/telemetry";
 import { Loader2, CheckCircle2, XCircle } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -42,15 +43,20 @@ export default function PaymentModal({ isOpen, onClose }: PaymentModalProps) {
       if (response.success) {
         setTicketId(response.id_ticket);
         setStatus("success");
+        trackEvent("payment_success", `Ticket: ${response.id_ticket}`);
         clearCart();
       } else {
-        setErrorMessage(response.error || "Ocurrió un error al procesar el pedido.");
+        const msg = response.error || "Ocurrió un error al procesar el pedido.";
+        setErrorMessage(msg);
         setStatus("error");
+        trackEvent("payment_error", msg);
       }
     } catch (err) {
       console.error(err);
-      setErrorMessage("Error de conexión al procesar el pedido.");
+      const msg = "Error de conexión al procesar el pedido.";
+      setErrorMessage(msg);
       setStatus("error");
+      trackEvent("payment_error", msg);
     }
   };
 
@@ -131,7 +137,7 @@ export default function PaymentModal({ isOpen, onClose }: PaymentModalProps) {
 
             <div className="flex flex-col w-full gap-3 mt-8">
               <Button
-                onClick={handlePayment}
+                onClick={() => { trackEvent("payment_retry"); handlePayment(); }}
                 className="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-bold rounded-2xl transition-all duration-300 shadow-lg h-auto border-none"
               >
                 Reintentar Pago

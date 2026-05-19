@@ -18,7 +18,7 @@ const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
 );
 
-interface Venta { id:string; nombre_producto:string; categoria_producto:string; monto:number; created_at:string; }
+interface Venta { id:string; nombre_producto:string; categoria_producto:string; monto:number; created_at:string; metodo_pago?: string; }
 interface WidgetConfig { id:string; label:string; visible:boolean; }
 
 const DEFAULT_WIDGETS: WidgetConfig[] = [

@@ -233,7 +233,7 @@ export default function TelemetryInsights() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#27272a" horizontal={false} />
                   <XAxis type="number" stroke="#a1a1aa" fontSize={11} tickLine={false} axisLine={false} />
                   <YAxis dataKey="name" type="category" stroke="#a1a1aa" fontSize={11} tickLine={false} axisLine={false} width={90} />
-                  <RechartsTooltip contentStyle={{ backgroundColor: '#18181b', borderColor: '#27272a', borderRadius: '8px', color: '#f4f4f5' }} formatter={(v: number) => [`${v} veces`, 'Agregado']} />
+                  <RechartsTooltip contentStyle={{ backgroundColor: '#18181b', borderColor: '#27272a', borderRadius: '8px', color: '#f4f4f5' }} formatter={(v: any) => [`${v} veces`, 'Agregado']} />
                   <Bar dataKey="count" radius={[0, 4, 4, 0]} animationDuration={500}>
                     {productRanking.slice(0, 8).map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
                   </Bar>

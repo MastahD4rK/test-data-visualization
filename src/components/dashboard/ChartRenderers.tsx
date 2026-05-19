@@ -13,7 +13,7 @@ export function TimeChart({ type, data }: { type: 'area'|'bar'|'line'; data: any
   const common = { margin: { top:10, right:10, left:-20, bottom:0 } };
   const xProps = { dataKey:"time", stroke:"#a1a1aa", fontSize:12, tickLine:false, axisLine:false };
   const yProps = { stroke:"#a1a1aa", fontSize:12, tickLine:false, axisLine:false, tickFormatter:(v:number)=>`$${v}` };
-  const fmt = (v:number,_n:string,p:any) => [`$${v.toFixed(2)} (${p.payload.producto})`,'Ingreso'];
+  const fmt = (v: any, _n: any, p: any) => [`$${typeof v === 'number' ? v.toFixed(2) : '0.00'} (${p.payload.producto})`,'Ingreso'];
 
   return (
     <ResponsiveContainer width="100%" height="100%">
@@ -46,7 +46,7 @@ export function TimeChart({ type, data }: { type: 'area'|'bar'|'line'; data: any
 
 export function CategoryChart({ type, data }: { type: 'radar'|'pie'|'bar'; data: any[] }) {
   if (!data.length) return <div className="flex h-full items-center justify-center text-zinc-500">Sin datos.</div>;
-  const fmt = (v:number) => [`$${v.toFixed(2)}`,'Ingresos'];
+  const fmt = (v: any) => [`$${typeof v === 'number' ? v.toFixed(2) : '0.00'}`,'Ingresos'];
 
   return (
     <ResponsiveContainer width="100%" height="100%">
